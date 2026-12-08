@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCDC TaskTrack - Student Academic Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="container">
+            <h1>HCDC TaskTrack</h1>
+            <p>Student Academic Task Manager • Holy Cross of Davao College</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard Summary Section -->
+        <section class="dashboard" aria-label="Task Summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Academic Tasks</span>
+                <span class="stat-value" id="total-tasks">0</span>
+            </div>
+            <div class="stat-card pending-card">
+                <span class="stat-label">Pending Tasks</span>
+                <span class="stat-value" id="pending-tasks">0</span>
+            </div>
+            <div class="stat-card completed-card">
+                <span class="stat-label">Completed Tasks</span>
+                <span class="stat-value" id="completed-tasks">0</span>
+            </div>
+        </section>
+
+        <!-- Add Task Form Section -->
+        <section class="form-section">
+            <h2>Add New Academic Requirement</h2>
+            <form id="task-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="task-title">Task Title</label>
+                        <input 
+                            type="text" 
+                            id="task-title" 
+                            placeholder="e.g., JavaScript Activity 1" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject-name">Subject Name</label>
+                        <input 
+                            type="text" 
+                            id="subject-name" 
+                            placeholder="e.g., Web Development (IT 204)" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-type">Task Type</label>
+                        <select id="task-type" required>
+                            <option value="" disabled selected>Select task type...</option>
+                            <option value="Assignment">Assignment</option>
+                            <option value="Quiz">Quiz</option>
+                            <option value="Examination">Examination</option>
+                            <option value="Project">Project</option>
+                            <option value="Laboratory Activity">Laboratory Activity</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-deadline">Deadline</label>
+                        <input 
+                            type="date" 
+                            id="task-deadline" 
+                            required
+                        >
+                    </div>
+                </div>
+
+                <p id="error-message" class="error-text" aria-live="polite"></p>
+                <button type="submit" class="btn-primary">Add Task</button>
+            </form>
+        </section>
+
+        <!-- Task List & Filtering Section -->
+        <section class="tasks-section">
+            <div class="tasks-header">
+                <h2>Academic Requirements</h2>
+                <div class="filter-buttons" role="group" aria-label="Filter tasks">
+                    <button type="button" class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </div>
+
+            <!-- Empty State Message -->
+            <div id="empty-message" class="empty-state">
+                <p>No academic tasks found. Add a requirement above to get started!</p>
+            </div>
+
+            <!-- Dynamic Task List Container -->
+            <div id="task-list" class="task-list"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
